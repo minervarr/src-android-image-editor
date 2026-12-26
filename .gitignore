@@ -10,3 +10,8 @@ local.properties
 .idea/
 *.iml
 app/src/main/assets/
+
+# clangd-ready: compilation database links, cache and workspace config (never versioned)
+compile_commands.json
+.cache/
+.clangd
