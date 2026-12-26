@@ -1,0 +1,3 @@
+[submodule "src_ImageEditor"]
+	path = src_ImageEditor
+	url = https://github.com/minervarr/src_ImageEditor.git

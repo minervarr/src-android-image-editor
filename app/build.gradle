@@ -31,11 +31,11 @@ android {
     sourceSets {
         main {
             // The one Java file this app needs: AppShellActivity (IME hosting).
-            java.srcDirs += '../../../src_VkCanvasLbLaw/app_shell/platform/android/java'
+            java.srcDirs += '../../src_VkCanvasLbLaw/app_shell/platform/android/java'
         }
     }
 
-    // Release signing comes from android/keystore.properties (git-ignored: storeFile, storePassword,
+    // Release signing comes from keystore.properties (next to settings.gradle) (git-ignored: storeFile, storePassword,
     // keyAlias, keyPassword). Without that file the release build falls back to the debug key, so a
     // fresh clone still builds. Never commit the keystore or its passwords.
     def ksFile = rootProject.file('keystore.properties')

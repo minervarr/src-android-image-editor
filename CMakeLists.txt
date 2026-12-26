@@ -3,36 +3,35 @@ project(imgdito_android LANGUAGES C CXX)
 
 # ---- Shared first-party libraries (T30): ONE checkout of each, next to the apps, never a per-app copy.
 # Override any of them with -DVK_CANVAS_DIR=... -DFONT_ENGINE_DIR=... -DVKC_DIR=...
-get_filename_component(MINERVARR_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+get_filename_component(MINERVARR_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 set(VK_CANVAS_DIR   "${MINERVARR_ROOT}/src_VkCanvasLbLaw"   CACHE PATH "src_VkCanvasLbLaw checkout (sibling)")
 set(FONT_ENGINE_DIR "${MINERVARR_ROOT}/src_VulkanFontEngine" CACHE PATH "src_VulkanFontEngine checkout (sibling)")
 set(VKC_DIR         "${MINERVARR_ROOT}/src_VkCompute"         CACHE PATH "src_VkCompute checkout (sibling, optional)")
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Reached via app/build.gradle's externalNativeBuild.cmake.path; android/ sits beside core/, gui/.
-set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+# Reached via app/build.gradle's externalNativeBuild.cmake.path. The essential code is the submodule src_ImageEditor.
+set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/src_ImageEditor)
 set(NATIVE_APP_GLUE ${ANDROID_NDK}/sources/android/native_app_glue)
 
 # libjpeg-turbo first: img_decode_kit (pulled in by vk_canvas_core) checks for the target at configure time.
 include(${REPO_ROOT}/cmake/TurboJpeg.cmake)
 
-# archive_engine: arc_fs only (arc_archive would download libarchive per ABI).
+# src_ArchiveEngine: arc_fs only (arc_archive would download libarchive per ABI).
 set(ARC_BUILD_ARCHIVE OFF CACHE BOOL "" FORCE)
 set(ARC_BUILD_NET     OFF CACHE BOOL "" FORCE)
 set(ARC_BUILD_TAG     OFF CACHE BOOL "" FORCE)
 set(ARC_BUILD_FS      ON  CACHE BOOL "" FORCE)
-add_subdirectory(${REPO_ROOT}/framework/archive_engine/core ${CMAKE_BINARY_DIR}/archive_engine)
+add_subdirectory(${REPO_ROOT}/third_party/src_ArchiveEngine ${CMAKE_BINARY_DIR}/archive_engine)
 
-# The font engine is its own submodule (framework/vulkan_font_engine), no longer nested in
-# vk_canvas; vk_canvas finds it through FONT_ENGINE_DIR (cmake/VceFontEngine.cmake).
+# The font engine is a sibling checkout; vk_canvas finds it through FONT_ENGINE_DIR (cmake/VceFontEngine.cmake).
 
 # vk_canvas core: also brings img_decode_kit and FreeType (via the font engine).
 add_subdirectory(${VK_CANVAS_DIR}/core ${CMAKE_BINARY_DIR}/vk_canvas_core)
 
-# imgdito_core rasterises its watermark with FreeType; the font engine no longer builds it for apps.
+# imgdito_core rasterises its watermark with FreeType: the one bundled by src_ImageEditor (third_party/freetype).
 if(NOT TARGET freetype)
-    add_subdirectory(${FONT_ENGINE_DIR}/third_party/freetype ${CMAKE_BINARY_DIR}/freetype)
+    add_subdirectory(${REPO_ROOT}/third_party/freetype ${CMAKE_BINARY_DIR}/freetype)
 endif()
 
 find_package(ZLIB REQUIRED)
