@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22.1)
 project(imgdito_android LANGUAGES C CXX)
 
-# ---- The canvas engine and the font engine are bundled by src_ImageEditor (third_party/src_VkCanvasLbLaw, which
+# ---- The canvas engine and the font engine are bundled by src_ImageEditor (third_party/src_VulkanCanvas, which
 # bundles src_VulkanFontEngine): git submodule update --init --recursive. Override with -DVK_CANVAS_DIR=...
 # The Android platform glue (Host, JNI, android_platform) lives here, in glue/android.
 set(CMAKE_CXX_STANDARD 17)
@@ -9,7 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Reached via app/build.gradle's externalNativeBuild.cmake.path. The essential code is the submodule src_ImageEditor.
 set(REPO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/src_ImageEditor)
-set(VK_CANVAS_DIR   "${REPO_ROOT}/third_party/src_VkCanvasLbLaw" CACHE PATH "src_VkCanvasLbLaw checkout")
+set(VK_CANVAS_DIR   "${REPO_ROOT}/third_party/src_VulkanCanvas" CACHE PATH "src_VulkanCanvas checkout")
 set(FONT_ENGINE_DIR "${VK_CANVAS_DIR}/src_VulkanFontEngine"        CACHE PATH "src_VulkanFontEngine checkout")
 set(GLUE_ANDROID ${CMAKE_CURRENT_SOURCE_DIR}/glue/android)
 set(NATIVE_APP_GLUE ${ANDROID_NDK}/sources/android/native_app_glue)
